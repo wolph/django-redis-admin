@@ -93,7 +93,9 @@ exclude-newer = "14 days"
 # fixes through the 14-day gate. Drop filelock after 2026-12-06, certifi now.
 # soupsieve 4.1.1 (2026-11-14) fixes CVE-2026-126190 in the docs dependency
 # chain (furo, beautifulsoup4). Drop it after 2026-11-28.
-exclude-newer-package = { filelock = "2026-11-23T00:00:00Z", certifi = "2026-10-21T00:00:00Z", soupsieve = "2026-11-15T00:00:00Z" }
+# django 6.1.4 (2026-12-02) fixes CVE-2026-132092 and six siblings. Drop it after
+# 2026-12-16.
+exclude-newer-package = { filelock = "2026-11-23T00:00:00Z", certifi = "2026-10-21T00:00:00Z", soupsieve = "2026-11-15T00:00:00Z", django = "2026-12-03T00:00:00Z" }
 
 [tool.rumdl]
 # Planning documents under docs/superpowers are working notes, not prose
