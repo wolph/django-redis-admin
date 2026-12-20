@@ -107,6 +107,14 @@ exclude = ['docs/superpowers', 'docs/_build', '.tox', '.venv']
 # where rumdl expects a language.
 disable = ['MD033', 'MD040', 'MD041']
 
+[tool.rumdl.per-file-ignores]
+# CLAUDE.md is written by `ppt community-files`: one comment line plus an
+# import, the same in every package, so it can't be reflowed here. MD013: the
+# comment line is longer than 80 characters. MD022 and MD026: that line starts
+# with `#`, so rumdl reads it as a heading with no blank line below it and a
+# colon at its end.
+'CLAUDE.md' = ['MD013', 'MD022', 'MD026']
+
 [tool.codespell]
 skip = '*.lock,*.svg,*.egg-info,./.git,./.tox,./.venv,./.ruff_cache,./.mypy_cache,./.pytest_cache,./build,./dist,./htmlcov,./docs/_build,*/__pycache__'
 check-hidden = true
