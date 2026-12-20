@@ -158,7 +158,7 @@ python-version = '3.10'
 preset = 'strict'
 
 [tool.pytest.ini_options]
-testpaths = ['tests']
+testpaths = ['redis_admin', 'tests']
 python_files = ['test_*.py']
 # Keep the repository root importable so `test_redis_admin.settings` resolves
 # without an editable install.
@@ -167,6 +167,7 @@ addopts = [
     '--strict-config',
     '--strict-markers',
     '-ra',
+    '--doctest-modules',
     '--cov=redis_admin',
     '--cov-report=term-missing',
 ]
